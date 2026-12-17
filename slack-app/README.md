@@ -11,19 +11,18 @@ word are sent to OpenAI.
    messages and thread replies.
 2. `functions/detect_treat_function.ts` skips the alert channel, private
    channels, DMs and duplicates, then looks for words from
-   `../cake_radar/keywords.json`.
+   `functions/keywords.json`.
 3. On a match it asks the OpenAI classifier, with the first image if there is
    one. A confident "yes" goes to the four-judge panel, which only blocks the
    alert when at least three judges overturn it. A "no" gets a second look from
    the rescue judge.
 4. Alerts are posted to `ALERT_CHANNEL_ID`.
 
-The prompts in `functions/prompts.ts` are copied from `cake_radar/config.py`.
-Keep them in sync.
+The prompts live in `functions/prompts.ts`.
 
-Not supported yet, compared with the Python bot: re-checking edited messages
-(Run on Slack has no edit event), summoning Cake Radar by tag or DM, and HEIC
-images (they are skipped). Logs do not contain message text or user names.
+Not supported yet, compared with the earlier Python bot: re-checking edited
+messages (Run on Slack has no edit event), summoning Cake Radar by tag or DM,
+and HEIC images (they are skipped). Logs do not contain message text or user names.
 
 ## Setup
 

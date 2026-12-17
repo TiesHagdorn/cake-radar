@@ -1,9 +1,0 @@
-Flask>=3.0,<4
-gunicorn>=23,<24
-openai>=1.53,<3
-Pillow>=11,<12
-pillow-heif>=0.22,<1
-pytest>=8,<9
-python-dotenv>=1,<2
-requests>=2.32,<3
-slack_bolt>=1.21,<2
