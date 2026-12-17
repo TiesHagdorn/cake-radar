@@ -9,18 +9,19 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: slack-app
     steps:
     - uses: actions/checkout@v4
-    
-    - name: Set up Python 3.13
-      uses: actions/setup-python@v5
+
+    - name: Set up Deno
+      uses: denoland/setup-deno@v2
       with:
-        python-version: "3.13"
-        
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        python -m pip install -r requirements.txt
-        
-    - name: Run tests
-      run: python -m pytest
+        deno-version: v2.x
+
+    - name: Type-check
+      run: deno check manifest.ts triggers/*.ts functions/*.ts
+
+    - name: Format, lint and test
+      run: deno task test

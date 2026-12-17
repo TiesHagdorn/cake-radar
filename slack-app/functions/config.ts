@@ -1,4 +1,4 @@
-import baseKeywords from "../../cake_radar/keywords.json" with {
+import baseKeywords from "./keywords.json" with {
   type: "json",
 };
 
