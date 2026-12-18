@@ -36,6 +36,9 @@ export const RESCUE_JUDGE: JudgeConfig = {
 const RESCUE_JUDGE_USER_PROMPT_TEMPLATE =
   "The classifier said NO with reason: '{classifier_reason}'.\n\nMessage: '{message_text}'\n\nRespond only as JSON with keys verdict and reason. Verdict must be 'rescue' or 'confirm'.";
 
+export const SUMMON_PROMPT_HINT =
+  "Context: a colleague explicitly tagged Cake Radar on this conversation because they believe an edible treat is being offered here. Treat that as strong evidence. A message from the person celebrating (e.g. their birthday or their special day) that mentions cake or treats counts as an offering. Only answer 'no' if the message clearly has nothing to do with available food.";
+
 const fill = (template: string, values: Record<string, string>) =>
   template.replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
 
