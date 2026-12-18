@@ -164,7 +164,7 @@ Deno.test("uses a lower bar than live alerts, but still has one", async () => {
   );
   assertEquals(outcome, "not_forwarded");
   assertEquals(posted, []);
-  assertEquals(reactions, ["x"]);
+  assertEquals(reactions, ["cake-where"]);
 });
 
 Deno.test("reacts without posting when the treat is already alerted", async () => {
@@ -193,13 +193,13 @@ Deno.test("finds older alerts by their link on the alert channel", async () => {
   assertEquals(posted, []);
 });
 
-Deno.test("stays silent when nothing nearby looks like a treat", async () => {
+Deno.test("reacts :cake-where: when nothing nearby looks like a treat", async () => {
   const { outcome, reactions, seen } = await run(
     { thread: [{ ...parent, text: "Standup moved" }, mention] },
     {},
   );
   assertEquals(outcome, "no_candidates");
-  assertEquals(reactions, []);
+  assertEquals(reactions, ["cake-where"]);
   assertEquals(seen, []);
 });
 

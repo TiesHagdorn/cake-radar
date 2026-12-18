@@ -16,7 +16,7 @@ export const DEFAULTS = {
   SUMMON_LOOKBACK_MESSAGES: "10",
   SUMMON_MAX_EVALUATIONS: "5",
   SUMMON_SUCCESS_REACTION: "cake-radar",
-  SUMMON_FAILURE_REACTION: "x",
+  SUMMON_FAILURE_REACTION: "cake-where",
 };
 
 export type Settings = {
