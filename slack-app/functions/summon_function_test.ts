@@ -10,7 +10,13 @@ const BOT = "UBOT";
 const CHANNEL = "C123";
 const settings = loadSettings({ OPENAI_API_KEY: "test" });
 
-type Message = { ts: string; text?: string; user?: string; bot_id?: string };
+type Message = {
+  ts: string;
+  text?: string;
+  user?: string;
+  bot_id?: string;
+  thread_ts?: string;
+};
 
 type World = {
   thread?: Message[];
@@ -37,11 +43,23 @@ function fakeClient(world: World) {
       },
     },
     conversations: {
-      replies: ({ ts }: { ts: string }) =>
-        Promise.resolve({
+      // Like Slack: asked with a reply, return only that reply
+      replies: ({ ts }: { ts: string }) => {
+        const thread = world.thread;
+        if (!thread) {
+          return Promise.resolve({
+            ok: true,
+            messages: [{ ts, text: `<@${BOT}>`, user: "U1" }],
+          });
+        }
+        const reply = thread.find((message) =>
+          message.ts === ts && message.ts !== thread[0].ts
+        );
+        return Promise.resolve({
           ok: true,
-          messages: world.thread ?? [{ ts, text: `<@${BOT}>`, user: "U1" }],
-        }),
+          messages: reply ? [{ ...reply, thread_ts: thread[0].ts }] : thread,
+        });
+      },
       history: ({ channel }: { channel: string }) =>
         Promise.resolve({
           ok: true,
