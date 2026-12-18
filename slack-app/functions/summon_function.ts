@@ -80,14 +80,22 @@ async function collectCandidates(
   channelId: string,
   mentionTs: string,
 ): Promise<SlackMessage[]> {
-  // conversations.replies accepts any message in a thread and returns the whole thread
-  const thread = await client.conversations.replies({
-    channel: channelId,
-    ts: mentionTs,
-    limit: 200,
-  });
-  if (!thread.ok) throw new Error(`conversations.replies: ${thread.error}`);
-  let messages: SlackMessage[] = thread.messages ?? [];
+  const readThread = async (ts: string) => {
+    const thread = await client.conversations.replies({
+      channel: channelId,
+      ts,
+      limit: 200,
+    });
+    if (!thread.ok) throw new Error(`conversations.replies: ${thread.error}`);
+    return (thread.messages ?? []) as SlackMessage[];
+  };
+  // Asked with a reply, conversations.replies returns only that reply. Its
+  // thread_ts points at the thread's first message, which returns them all.
+  let messages = await readThread(mentionTs);
+  const parentTs = messages[0]?.thread_ts;
+  if (messages.length <= 1 && parentTs && parentTs !== mentionTs) {
+    messages = await readThread(parentTs);
+  }
   if (messages.length <= 1) {
     const history = await client.conversations.history({
       channel: channelId,
