@@ -30,9 +30,9 @@ channel right after the post. `triggers/app_mentioned_trigger.ts` runs
 - checks up to 5 of them that contain a cake word or an image. The tag is a
   strong hint, so the bar is lower (`SUMMON_CERTAINTY_THRESHOLD`, default 60)
   and the judge panel is skipped;
-- reacts :cake-radar: when the treat is on the alert channel (new or already
-  posted), and :x: when it checked messages but found no treat. It stays silent
-  when there is nothing treat-like nearby, or in private channels and DMs.
+- reacts :cake-radar: on the tag when the treat is on the alert channel (new or
+  already posted), and :cake-where: when it found no treat. It stays silent in
+  private channels and DMs, and when OpenAI is down.
 
 Cake Radar must already be in the channel. Messages that tag it are left out of
 live detection, so they are never posted twice.

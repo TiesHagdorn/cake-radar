@@ -196,7 +196,7 @@ export async function summon(
   const { channel_id: channelId, message_ts: mentionTs } = inputs;
 
   // Stay silent where Cake Radar must not look: a stray tag in the alert
-  // channel, a private channel or a DM shouldn't get a confusing :x:
+  // channel, a private channel or a DM shouldn't get a confusing :cake-where:
   if (settings.ignoredChannelIds.has(channelId)) return "skipped_channel";
   if (inputs.channel_type !== "public") return "skipped_private_source";
   if (!await claimMessage(client, `summon:${channelId}:${mentionTs}`)) {
@@ -234,8 +234,11 @@ export async function summon(
     // Thread replies come oldest first, so the post that started the thread
     // is checked first; channel history comes newest first, nearest the tag
     .slice(0, settings.summonMaxEvaluations);
-  // Nothing treat-like nearby: stay silent rather than react :x:
-  if (toEvaluate.length === 0) return "no_candidates";
+  // Nothing treat-like nearby: no cake, so no need to ask OpenAI
+  if (toEvaluate.length === 0) {
+    await react(client, channelId, mentionTs, settings.summonFailureReaction);
+    return "no_candidates";
+  }
 
   const alert = operationalAlerter(client, settings);
   const results = await Promise.all(toEvaluate.map(async (message) => {
