@@ -20,9 +20,27 @@ word are sent to OpenAI.
 
 The prompts live in `functions/prompts.ts`.
 
+## Summoning Cake Radar
+
+If Cake Radar missed a treat, tag `@Cake Radar` in the thread, or in the
+channel right after the post. `triggers/app_mentioned_trigger.ts` runs
+`functions/summon_function.ts`, which:
+
+- looks at the whole thread, or the last 10 top-level messages from today;
+- checks up to 5 of them that contain a cake word or an image. The tag is a
+  strong hint, so the bar is lower (`SUMMON_CERTAINTY_THRESHOLD`, default 60)
+  and the judge panel is skipped;
+- reacts :cake-radar: when the treat is on the alert channel (new or already
+  posted), and :x: when it checked messages but found no treat. It stays silent
+  when there is nothing treat-like nearby, or in private channels and DMs.
+
+Cake Radar must already be in the channel. Messages that tag it are left out of
+live detection, so they are never posted twice.
+
 Not supported yet, compared with the earlier Python bot: re-checking edited
-messages (Run on Slack has no edit event), summoning Cake Radar by tag or DM,
-and HEIC images (they are skipped). Logs do not contain message text or user names.
+messages (Run on Slack has no edit event), picking up tags sent before Cake
+Radar was invited, forwarding a treat by DM, and HEIC images (they are
+skipped). Logs do not contain message text or user names.
 
 ## Setup
 
@@ -33,6 +51,7 @@ slack login
 slack deploy
 slack env add OPENAI_API_KEY <key>
 slack trigger create --trigger-def triggers/message_posted_trigger.ts
+slack trigger create --trigger-def triggers/app_mentioned_trigger.ts
 ```
 
 Invite the app to every channel it should watch.
@@ -40,7 +59,8 @@ Invite the app to every channel it should watch.
 Optional env vars (defaults in `functions/config.ts`): `ALERT_CHANNEL_ID`,
 `OPERATIONAL_ALERT_CHANNEL_ID`, `OPERATIONAL_ALERT_SUPPORT_MENTION`,
 `IGNORED_CHANNEL_IDS` (comma-separated), `OPENAI_MODEL`, `JUDGE_MODEL`,
-`CERTAINTY_THRESHOLD`.
+`CERTAINTY_THRESHOLD`, `SUMMON_CERTAINTY_THRESHOLD`, `SUMMON_LOOKBACK_MESSAGES`,
+`SUMMON_MAX_EVALUATIONS`, `SUMMON_SUCCESS_REACTION`, `SUMMON_FAILURE_REACTION`.
 
 Logs: `slack activity --tail`.
 
@@ -48,7 +68,7 @@ Logs: `slack activity --tail`.
 
 ```bash
 deno task test
-deno check manifest.ts triggers/*.ts functions/*.ts
+deno check manifest.ts triggers/*.ts functions/*.ts workflows/*.ts
 ```
 
 `slack run` runs a local dev version and reads `.env` in this folder. Slack

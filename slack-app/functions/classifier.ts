@@ -209,11 +209,15 @@ export async function assessCertainty(
   messageText: string,
   imageDataUris: string[],
   alert: OperationalAlert,
+  extraContext = "",
 ): Promise<Assessment> {
+  const promptText = extraContext
+    ? `${userPrompt(messageText)}\n\n${extraContext}`
+    : userPrompt(messageText);
   try {
     const raw = await callWithImageFallback(
       (content) => chat(settings.openaiModel, SYSTEM_PROMPT, content),
-      userPrompt(messageText),
+      promptText,
       imageDataUris,
       "classifier",
       alert,

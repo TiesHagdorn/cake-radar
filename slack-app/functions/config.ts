@@ -12,6 +12,11 @@ export const DEFAULTS = {
   OPENAI_MODEL: "gpt-6-luna",
   JUDGE_MODEL: "gpt-6.1-sol",
   CERTAINTY_THRESHOLD: "85",
+  SUMMON_CERTAINTY_THRESHOLD: "60",
+  SUMMON_LOOKBACK_MESSAGES: "10",
+  SUMMON_MAX_EVALUATIONS: "5",
+  SUMMON_SUCCESS_REACTION: "cake-radar",
+  SUMMON_FAILURE_REACTION: "x",
 };
 
 export type Settings = {
@@ -23,6 +28,11 @@ export type Settings = {
   openaiModel: string;
   judgeModel: string;
   certaintyThreshold: number;
+  summonCertaintyThreshold: number;
+  summonLookbackMessages: number;
+  summonMaxEvaluations: number;
+  summonSuccessReaction: string;
+  summonFailureReaction: string;
 };
 
 export function loadSettings(env: Env): Settings {
@@ -39,6 +49,11 @@ export function loadSettings(env: Env): Settings {
     openaiModel: get("OPENAI_MODEL"),
     judgeModel: get("JUDGE_MODEL"),
     certaintyThreshold: Number(get("CERTAINTY_THRESHOLD")),
+    summonCertaintyThreshold: Number(get("SUMMON_CERTAINTY_THRESHOLD")),
+    summonLookbackMessages: Number(get("SUMMON_LOOKBACK_MESSAGES")),
+    summonMaxEvaluations: Number(get("SUMMON_MAX_EVALUATIONS")),
+    summonSuccessReaction: get("SUMMON_SUCCESS_REACTION"),
+    summonFailureReaction: get("SUMMON_FAILURE_REACTION"),
   };
 }
 
