@@ -280,7 +280,7 @@ export async function summon(
     settings,
     channelId,
     best.message.ts,
-    `${best.assessment.certainty}% certainty · summoned`,
+    `${best.assessment.certainty}% certainty`,
   );
   await react(
     client,

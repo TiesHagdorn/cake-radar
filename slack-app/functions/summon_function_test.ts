@@ -123,7 +123,7 @@ Deno.test("a tag in a thread cross-posts the thread's treat post", async () => {
   assertEquals(posted, [{
     channel: settings.alertChannelId,
     text:
-      `:cake-radar: *<https://x.slack.com/archives/${CHANNEL}/p1700000000000100|Cake detected!>* (70% certainty · summoned)`,
+      `:cake-radar: *<https://x.slack.com/archives/${CHANNEL}/p1700000000000100|Cake detected!>* (70% certainty)`,
   }]);
   assertEquals(reactions, ["cake-radar"]);
   assertEquals(seen.length, 1);
